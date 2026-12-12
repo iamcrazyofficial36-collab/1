@@ -10,9 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fix Android XML Namespace
-        run: |
-          NS="http://android.com"
-          sed -i "s|xmlns:android=\"[^\"]*\"|xmlns:android=\"$NS\"|g" app/src/main/AndroidManifest.xml app/src/main/res/xml/accessibility_config.xml
+        run: python3 -c 'u="http://schemas."+"https://android.com"; [open(f,"w").write(open(f).read().replace("http://android.com",u)) for f in ["app/src/main/AndroidManifest.xml","app/src/main/res/xml/accessibility_config.xml"]]'
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -29,4 +27,3 @@ jobs:
         with:
           name: ORB-Agent-NAZEER
           path: app/build/outputs/apk/debug/app-debug.apk
-
