@@ -158,7 +158,6 @@ public class OrbOverlayService extends Service {
         bubbleView = orbBall;
         windowManager.addView(bubbleView, bubbleParams);
     }
-
     private void setupPopupPanel() {
         popupLayout = new LinearLayout(this);
         popupLayout.setOrientation(LinearLayout.VERTICAL);
